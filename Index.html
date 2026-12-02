@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connexion — Exercice pédagogique de sensibilisation au phishing</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Bandeau d'information pédagogique en environnement contrôlé -->
+  <div class="sim-top-notice" role="status" aria-live="polite">
+    <span class="sim-pill">ATELIER PÉDAGOGIQUE</span>
+    <span>Simulation de phishing en environnement contrôlé — utilisez uniquement un pseudonyme et un mot de passe fictifs de test.</span>
+  </div>
+
+  <main class="viewport-shell">
+    <!-- Vue 1 : Écran de connexion inspiré de l'esthétique jaune et blanche -->
+    <section class="login-card" id="loginScreen" aria-labelledby="loginHeading">
+      <div class="brand-block">
+        <div class="ghost-badge" aria-hidden="true">
+          <!-- Logo fantôme stylisé illustratif -->
+          <svg viewBox="0 0 120 120" width="58" height="58" fill="none">
+            <path
+              d="M60 16C37.5 16 24 32.2 24 53.5V74.5C24 79.8 18.6 83.8 14.5 86.8C17.5 92.2 24.5 94 30.5 92.8C34 92.1 36.5 96.2 40.5 98.5C46 101.6 53 101 60 101C67 101 74 101.6 79.5 98.5C83.5 96.2 86 92.1 89.5 92.8C95.5 94 102.5 92.2 105.5 86.8C101.4 83.8 96 79.8 96 74.5V53.5C96 32.2 82.5 16 60 16Z"
+              fill="#FFFC00"
+              stroke="#111111"
+              stroke-width="4"
+              stroke-linejoin="round"
+            />
+            <circle cx="48.5" cy="51.5" r="5" fill="#111111" />
+            <circle cx="71.5" cy="51.5" r="5" fill="#111111" />
+            <path
+              d="M49.5 65C52.5 69.2 56 71 60 71C64 71 67.5 69.2 70.5 65"
+              stroke="#111111"
+              stroke-width="3.8"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+        <h1 id="loginHeading">Se connecter</h1>
+        <p class="brand-sub">Environnement de formation — vérification des réflexes face au phishing</p>
+      </div>
+
+      <div class="safety-callout">
+        <strong>Consigne de test :</strong> saisissez un pseudonyme fictif (ex. <code>test_etudiant</code>) et un mot de passe de démonstration (ex. <code>TestDemo2026!</code>). N'utilisez jamais de véritables identifiants personnels.
+      </div>
+
+      <form id="phishingDemoForm" novalidate>
+        <div class="input-row">
+          <label for="usernameField">Nom d'utilisateur</label>
+          <input
+            type="text"
+            id="usernameField"
+            name="username"
+            placeholder="Pseudonyme fictif"
+            autocomplete="off"
+            required
+          />
+          <span class="error-msg" id="usernameError" role="alert"></span>
+        </div>
+
+        <div class="input-row">
+          <label for="passwordField">Mot de passe</label>
+          <div class="password-box">
+            <input
+              type="password"
+              id="passwordField"
+              name="password"
+              placeholder="Mot de passe de démonstration"
+              autocomplete="off"
+              required
+            />
+            <button
+              type="button"
+              class="visibility-btn"
+              id="toggleVisibilityBtn"
+              aria-label="Afficher ou masquer le mot de passe de démonstration"
+            >
+              Afficher
+            </button>
+          </div>
+          <span class="error-msg" id="passwordError" role="alert"></span>
+        </div>
+
+        <button type="submit" class="submit-pill-btn" id="loginSubmitBtn">
+          Se connecter
+        </button>
+      </form>
+
+      <div class="login-meta">
+        <span>Simulation éducative contrôlée</span>
+        <span>•</span>
+        <span>Données fictives uniquement</span>
+      </div>
+    </section>
+
+    <!-- Vue 2 : Retour pédagogique et journal des participations fictives -->
+    <section class="debrief-card hidden" id="debriefScreen" aria-labelledby="debriefHeading">
+      <div class="debrief-badge">Retour pédagogique</div>
+      <h2 id="debriefHeading">Analyse de la tentative de connexion simulée</h2>
+      <p class="debrief-intro">
+        Une page de connexion imitation sert souvent à piéger l'utilisateur qui clique sur un lien suspect. Voici les points clés à retenir et l'enregistrement fictif de cette participation.
+      </p>
+
+      <div class="debrief-columns">
+        <article class="debrief-box">
+          <h3>Comment repérer une page trompeuse ?</h3>
+          <ul>
+            <li><strong>Vérifier l'adresse (URL) :</strong> contrôlez le nom de domaine exact avant toute saisie.</li>
+            <li><strong>Analyser le contexte :</strong> méfiez-vous des liens reçus via des messages inattendus ou urgents.</li>
+            <li><strong>Privilégier l'accès direct :</strong> ouvrez l'application officielle ou vos favoris plutôt qu'un lien externe.</li>
+          </ul>
+        </article>
+
+        <article class="debrief-box">
+          <h3>Bonnes pratiques de protection</h3>
+          <ul>
+            <li><strong>Mot de passe unique :</strong> n'employez jamais le même mot de passe sur plusieurs services.</li>
+            <li><strong>Double authentification (2FA) :</strong> activez la validation renforcée sur vos comptes sensibles.</li>
+            <li><strong>Signalement rapide :</strong> prévenez votre responsable sécurité ou la plateforme concernée en cas de doute.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="participation-panel" aria-labelledby="participationTitle">
+        <div class="participation-header">
+          <h3 id="participationTitle">Participations fictives enregistrées (session locale)</h3>
+          <span class="count-tag" id="participationCount">0 participation</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="participation-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Pseudonyme fictif</th>
+                <th>Mot de passe de démonstration</th>
+                <th>Date et heure</th>
+              </tr>
+            </thead>
+            <tbody id="participationTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="debrief-actions">
+        <button type="button" class="submit-pill-btn" id="restartSimBtn">
+          Nouvelle simulation
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
